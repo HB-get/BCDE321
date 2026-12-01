@@ -36,9 +36,12 @@ when the module loads: no baseline test creates a `GameController`, so
 0 of its 64 branches are executed. As a result, bugs in checking action
 results or creating success messages would not be detected by the tests.
 
-This pattern is also more pronounced in the later versions of the
-codebase. In my A2 version (`0a6b87c`, branch `user/kenji`), the
-controller had four such action methods, whereas the integrated version
-(`c151ac6`, unchanged in the baseline) has 31. This is consistent with
-my diagnosis that addition of action methods has resulted in more code
-with repeated logic, rather than single, unified result handling logic.
+The repeated structure was first added in `62b2c8c` (18 Aug) and
+remained the same in `c151ac6` and the baseline. Therefore, every
+revision of the controller following that will also process results in
+that manner. When the game's result type changed in `a91855b` (20 Aug),
+all 32 result checks had to be rewritten by hand, and this is where the
+inconsistent `isinstance` checks and missing full stops first appear.
+My A2 version of the controller (`0a6b87c`, branch `user/kenji`) used
+the same structure for movement. It seems like instead of centralising,
+it was used in multiple different places.
