@@ -31,6 +31,28 @@ class GameController:
                 lambda: game.pick_zombie_door(Direction.EAST), "Zombie door from east"),
             "zombie_door_down": GameActionStrategy(
                 lambda: game.pick_zombie_door(Direction.SOUTH), "Zombie door from south"),
+            "attack": GameActionStrategy(
+                lambda: game.attack(), "Attacked."),
+            "attack_with_chainsaw": GameActionStrategy(
+                lambda: game.attack(use_chainsaw=True), "Attacked with the chainsaw."),
+            "attack_with_candle_fuel": GameActionStrategy(
+                lambda: game.attack(instant_kill=True), "Attacked with candle and fuel."),
+            "flee_up": GameActionStrategy(
+                lambda: game.flee(Direction.NORTH), "Fled north."),
+            "flee_left": GameActionStrategy(
+                lambda: game.flee(Direction.WEST), "Fled west."),
+            "flee_right": GameActionStrategy(
+                lambda: game.flee(Direction.EAST), "Fled east."),
+            "flee_down": GameActionStrategy(
+                lambda: game.flee(Direction.SOUTH), "Fled south."),
+            "flee_up_with_oil": GameActionStrategy(
+                lambda: game.flee(Direction.NORTH, with_oil=True), "Fled north with oil."),
+            "flee_left_with_oil": GameActionStrategy(
+                lambda: game.flee(Direction.WEST, with_oil=True), "Fled west with oil."),
+            "flee_right_with_oil": GameActionStrategy(
+                lambda: game.flee(Direction.EAST, with_oil=True), "Fled east with oil."),
+            "flee_down_with_oil": GameActionStrategy(
+                lambda: game.flee(Direction.SOUTH, with_oil=True), "Fled south with oil."),
         }
 
     def _run(self, name: str) -> str:
@@ -72,81 +94,37 @@ class GameController:
         return self._run("zombie_door_down")
 
     def attack(self) -> str:
-        result = self._game.attack()
-        if result is None:
-            return "Attacked."
-        else:
-            return str(result)
+        return self._run("attack")
 
     def attack_with_chainsaw(self) -> str:
-        result = self._game.attack(use_chainsaw=True)
-        if result is None:
-            return "Attacked with the chainsaw."
-        else:
-            return str(result)
+        return self._run("attack_with_chainsaw")
 
     def attack_with_candle_fuel(self) -> str:
-        result = self._game.attack(instant_kill=True)
-        if result is None:
-            return "Attacked with candle and fuel."
-        else:
-            return str(result)
+        return self._run("attack_with_candle_fuel")
 
     def flee_up(self) -> str:
-        result = self._game.flee(Direction.NORTH)
-        if result is None:
-            return "Fled north."
-        else:
-            return str(result)
+        return self._run("flee_up")
 
     def flee_left(self) -> str:
-        result = self._game.flee(Direction.WEST)
-        if result is None:
-            return "Fled west."
-        else:
-            return str(result)
+        return self._run("flee_left")
 
     def flee_right(self) -> str:
-        result = self._game.flee(Direction.EAST)
-        if result is None:
-            return "Fled east."
-        else:
-            return str(result)
+        return self._run("flee_right")
 
     def flee_down(self) -> str:
-        result = self._game.flee(Direction.SOUTH)
-        if result is None:
-            return "Fled south."
-        else:
-            return str(result)
+        return self._run("flee_down")
 
     def flee_up_with_oil(self) -> str:
-        result = self._game.flee(Direction.NORTH, with_oil=True)
-        if result is None:
-            return "Fled north with oil."
-        else:
-            return str(result)
+        return self._run("flee_up_with_oil")
 
     def flee_left_with_oil(self) -> str:
-        result = self._game.flee(Direction.WEST, with_oil=True)
-        if result is None:
-            return "Fled west with oil."
-        else:
-            return str(result)
+        return self._run("flee_left_with_oil")
 
     def flee_right_with_oil(self) -> str:
-        result = self._game.flee(Direction.EAST, with_oil=True)
-        if result is None:
-            return "Fled east with oil."
-        else:
-            return str(result)
+        return self._run("flee_right_with_oil")
 
     def flee_down_with_oil(self) -> str:
-        result = self._game.flee(Direction.SOUTH, with_oil=True)
-        if result is None:
-            return "Fled south with oil."
-        else:
-            return str(result)
+        return self._run("flee_down_with_oil")
 
     def end_turn(self) -> str:
         result = self._game.end_turn()
