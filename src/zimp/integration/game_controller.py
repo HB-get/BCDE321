@@ -1,6 +1,5 @@
 from zimp.domain.common.contract_game import ContractGame
 from zimp.domain.common.direction import Direction
-from zimp.domain.common.error_code import ErrorCode
 from zimp.domain.common.item_code import ItemCode
 from zimp.integration.strategies import ActionStrategy, GameActionStrategy
 
@@ -178,10 +177,9 @@ class GameController:
 
     def check_win_loss(self) -> str | None:
         result = self._game.check_win_loss()
-        if not isinstance(result, ErrorCode):
-            return result.get_data()
-        else:
+        if result.is_fail():
             return None
+        return result.get_data()
 
     def get_status(self) -> str:
         return self._game.get_debug_msgs()
