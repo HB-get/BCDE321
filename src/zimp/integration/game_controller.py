@@ -2,6 +2,7 @@ from zimp.domain.common.contract_game import ContractGame
 from zimp.domain.common.direction import Direction
 from zimp.domain.common.error_code import ErrorCode
 from zimp.domain.common.item_code import ItemCode
+from zimp.integration.strategies import ActionStrategy, GameActionStrategy
 
 
 class GameController:
@@ -9,80 +10,66 @@ class GameController:
 
     def __init__(self, game: ContractGame):
         self._game = game
+        self._strategies: dict[str, ActionStrategy] = {
+            "move_up": GameActionStrategy(
+                lambda: game.move_player(Direction.NORTH), "Moved up."),
+            "move_left": GameActionStrategy(
+                lambda: game.move_player(Direction.WEST), "Moved left."),
+            "move_right": GameActionStrategy(
+                lambda: game.move_player(Direction.EAST), "Moved right."),
+            "move_down": GameActionStrategy(
+                lambda: game.move_player(Direction.SOUTH), "Moved down."),
+            "rotate_active_tile": GameActionStrategy(
+                lambda: game.rotate_tile(), "Active tile rotated."),
+            "place_active_tile": GameActionStrategy(
+                lambda: game.place_tile(), "Active tile placed."),
+            "zombie_door_up": GameActionStrategy(
+                lambda: game.pick_zombie_door(Direction.NORTH), "Zombie door from north."),
+            "zombie_door_left": GameActionStrategy(
+                lambda: game.pick_zombie_door(Direction.WEST), "Zombie door from west"),
+            "zombie_door_right": GameActionStrategy(
+                lambda: game.pick_zombie_door(Direction.EAST), "Zombie door from east"),
+            "zombie_door_down": GameActionStrategy(
+                lambda: game.pick_zombie_door(Direction.SOUTH), "Zombie door from south"),
+        }
+
+    def _run(self, name: str) -> str:
+        """Run the strategy registered for this action"""
+        return self._strategies[name].execute()
 
     def reset(self) -> str:
         self._game.reset()
         return "Game reset."
 
     def move_up(self) -> str:
-        result = self._game.move_player(Direction.NORTH)
-        if result is None:
-            return "Moved up."
-        else:
-            return str(result)
+        return self._run("move_up")
 
     def move_left(self) -> str:
-        result = self._game.move_player(Direction.WEST)
-        if result is None:
-            return "Moved left."
-        else:
-            return str(result)
+        return self._run("move_left")
 
     def move_right(self) -> str:
-        result = self._game.move_player(Direction.EAST)
-        if result is None:
-            return "Moved right."
-        else:
-            return str(result)
+        return self._run("move_right")
 
     def move_down(self) -> str:
-        result = self._game.move_player(Direction.SOUTH)
-        if result is None:
-            return "Moved down."
-        else:
-            return str(result)
+        return self._run("move_down")
 
     def rotate_active_tile(self) -> str:
-        result = self._game.rotate_tile()
-        if result is None:
-            return "Active tile rotated."
-        else:
-            return str(result)
+        return self._run("rotate_active_tile")
 
     def place_active_tile(self) -> str:
-        result = self._game.place_tile()
-        if result is None:
-            return "Active tile placed."
-        else:
-            return str(result)
+        return self._run("place_active_tile")
 
     def zombie_door_up(self) -> str:
-        result = self._game.pick_zombie_door(Direction.NORTH)
-        if result is None:
-            return "Zombie door from north."
-        else:
-            return str(result)
+        return self._run("zombie_door_up")
 
     def zombie_door_left(self) -> str:
-        result = self._game.pick_zombie_door(Direction.WEST)
-        if result is None:
-            return "Zombie door from west"
-        else:
-            return str(result)
+        return self._run("zombie_door_left")
 
     def zombie_door_right(self) -> str:
-        result = self._game.pick_zombie_door(Direction.EAST)
-        if result is None:
-            return "Zombie door from east"
-        else:
-            return str(result)
+        return self._run("zombie_door_right")
 
     def zombie_door_down(self) -> str:
-        result = self._game.pick_zombie_door(Direction.SOUTH)
-        if result is None:
-            return "Zombie door from south"
-        else:
-            return str(result)
+        return self._run("zombie_door_down")
 
     def attack(self) -> str:
         result = self._game.attack()
