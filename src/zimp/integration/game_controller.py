@@ -53,6 +53,26 @@ class GameController:
                 lambda: game.flee(Direction.EAST, with_oil=True), "Fled east with oil."),
             "flee_down_with_oil": GameActionStrategy(
                 lambda: game.flee(Direction.SOUTH, with_oil=True), "Fled south with oil."),
+            "end_turn": GameActionStrategy(
+                lambda: game.end_turn(), "Turn ended"),
+            "cower_and_end_turn": GameActionStrategy(
+                lambda: game.end_turn(is_cower=True), "Cowered and ended the turn."),
+            "search_for_item": GameActionStrategy(
+                lambda: game.perform_search_for_item(), "Searched for an item."),
+            "dont_search_for_item": GameActionStrategy(
+                lambda: game.ignore_search_for_item(), "Did not search for an item."),
+            "take_found_item": GameActionStrategy(
+                lambda: game.take_item(), "Took the found item."),
+            "dont_take_found_item": GameActionStrategy(
+                lambda: game.dont_take_item(), "Discarded the found item."),
+            "discard_item_1": GameActionStrategy(
+                lambda: game.discard_item(0), "Discarded item 1."),
+            "discard_item_2": GameActionStrategy(
+                lambda: game.discard_item(1), "Discarded item 2."),
+            "use_soda": GameActionStrategy(
+                lambda: game.use_item(ItemCode.SODA), "Drank soda"),
+            "use_gasoline": GameActionStrategy(
+                lambda: game.use_item(ItemCode.GASOLINE), "Refueled chainsaw."),
         }
 
     def _run(self, name: str) -> str:
@@ -127,74 +147,34 @@ class GameController:
         return self._run("flee_down_with_oil")
 
     def end_turn(self) -> str:
-        result = self._game.end_turn()
-        if not isinstance(result, ErrorCode):
-            return "Turn ended"
-        else:
-            return str(result)
+        return self._run("end_turn")
 
     def cower_and_end_turn(self) -> str:
-        result = self._game.end_turn(is_cower=True)
-        if not isinstance(result, ErrorCode):
-            return "Cowered and ended the turn."
-        else:
-            return str(result)
+        return self._run("cower_and_end_turn")
 
     def search_for_item(self) -> str:
-        result = self._game.perform_search_for_item()
-        if result is None:
-            return "Searched for an item."
-        else:
-            return str(result)
+        return self._run("search_for_item")
 
     def dont_search_for_item(self) -> str:
-        result = self._game.ignore_search_for_item()
-        if result is None:
-            return "Did not search for an item."
-        else:
-            return str(result)
+        return self._run("dont_search_for_item")
 
     def take_found_item(self) -> str:
-        result = self._game.take_item()
-        if result is None:
-            return "Took the found item."
-        else:
-            return str(result)
+        return self._run("take_found_item")
 
     def dont_take_found_item(self) -> str:
-        result = self._game.dont_take_item()
-        if result is None:
-            return "Discarded the found item."
-        else:
-            return str(result)
+        return self._run("dont_take_found_item")
 
     def discard_item_1(self) -> str:
-        result = self._game.discard_item(0)
-        if result is None:
-            return "Discarded item 1."
-        else:
-            return str(result)
+        return self._run("discard_item_1")
 
     def discard_item_2(self) -> str:
-        result = self._game.discard_item(1)
-        if result is None:
-            return "Discarded item 2."
-        else:
-            return str(result)
+        return self._run("discard_item_2")
 
     def use_soda(self) -> str:
-        result = self._game.use_item(ItemCode.SODA)
-        if result is None:
-            return "Drank soda"
-        else:
-            return str(result)
+        return self._run("use_soda")
 
     def use_gasoline(self) -> str:
-        result = self._game.use_item(ItemCode.GASOLINE)
-        if result is None:
-            return "Refueled chainsaw."
-        else:
-            return str(result)
+        return self._run("use_gasoline")
 
     def check_win_loss(self) -> str | None:
         result = self._game.check_win_loss()
